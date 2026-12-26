@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Tactic
 
 @[expose] public section
 
