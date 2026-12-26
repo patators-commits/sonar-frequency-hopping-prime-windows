@@ -3,7 +3,6 @@ module
 public import SonarPrimeWindows.Defs
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -19,7 +18,9 @@ theorem isSonarSequence_truncate {m n k : ℕ} (hkn : k ≤ n) (f : Fin n → Fi
     ⟨j.val, lt_of_lt_of_le j.isLt hkn⟩
     ⟨r.val, lt_of_lt_of_le r.isLt hkn⟩
     ⟨s.val, lt_of_lt_of_le s.isLt hkn⟩ hij hrs hdisp
-  exact ⟨Fin.ext (congrArg Fin.val h.1), Fin.ext (congrArg Fin.val h.2)⟩
+  have hir := congrArg (fun x : Fin n => x.val) h.1
+  have hjs := congrArg (fun x : Fin n => x.val) h.2
+  exact ⟨Fin.ext hir, Fin.ext hjs⟩
 
 theorem isSonarSequence_weaken {m m' n : ℕ} (hm : m ≤ m') (f : Fin n → Fin m)
     (hf : IsSonarSequence f) :
@@ -215,8 +216,8 @@ lemma root_mul {p : ℕ} [Fact p.Prime] {a b : ZMod p}
       fun h' => cancel b a hb h' (by rw [mul_comm]; exact h)⟩
   intro h
   by_cases hs : HasRoot a
-  · obtain ⟨r, hr⟩ := hs
-    obtain ⟨s, ht⟩ := h.mp hs
+  · obtain ⟨s, ht⟩ := h.mp hs
+    obtain ⟨r, hr⟩ := hs
     exact ⟨r * s, by rw [mul_pow, hr, ht]⟩
   have hn : ¬ HasRoot b := fun h' => hs (h.mpr h')
   let T : ZMod p → ZMod p := fun x =>
@@ -316,9 +317,23 @@ theorem sonar_sequence_extended_window {p m : ℕ} (hp : p.Prime)
       intro y
       by_contra hy
       exact hn ⟨y, hy⟩
-    have he : (1 : ZMod p) = -1 :=
-      Finite.injective_of_surjective sur
-        (show (1 : ZMod p) ^ 2 = (-1) ^ 2 by ring)
+    let g : ZMod p → ZMod p := fun y => Classical.choose (sur y)
+    have hg (y : ZMod p) : (g y) ^ 2 = y :=
+      Classical.choose_spec (sur y)
+    have ginj : Function.Injective g := by
+      intro x y hxy
+      calc
+        x = (g x) ^ 2 := (hg x).symm
+        _ = (g y) ^ 2 := by rw [hxy]
+        _ = y := hg y
+    have gl (y : ZMod p) : g (y ^ 2) = y := by
+      obtain ⟨x, rfl⟩ := Finite.surjective_of_injective ginj y
+      rw [hg]
+    have he : (1 : ZMod p) = -1 := by
+      calc
+        (1 : ZMod p) = g (1 ^ 2) := (gl 1).symm
+        _ = g ((-1) ^ 2) := congrArg g (by ring)
+        _ = -1 := gl (-1)
     have hn2 : (2 : ZMod p) ≠ 0 := by
       simpa using cast_ne_zero (p := p) 2 (by omega)
     apply hn2
