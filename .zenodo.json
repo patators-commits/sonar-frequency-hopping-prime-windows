@@ -1,0 +1,32 @@
+{
+  "title": "Square Sonar Frequency-Hopping Sequences Across Eight-Integer Windows Around Every Prime p >= 35",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) constructing square m x m sonar frequency-hopping sequences (2D distinct-displacement arrays) across the eight-integer window p - 4 <= m <= p + 3 around every prime p >= 35 via quadratic-character 4-AP avoidance over ZMod p.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "sonar sequences",
+    "Costas arrays",
+    "frequency hopping",
+    "quadratic residues"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/sonar-frequency-hopping-prime-windows",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

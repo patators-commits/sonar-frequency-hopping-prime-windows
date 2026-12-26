@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Square Sonar Frequency-Hopping Sequences Across Eight-Integer Windows Around Every Prime p >= 35"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) constructing square m x m sonar frequency-hopping sequences (2D distinct-displacement arrays) across the eight-integer window p - 4 <= m <= p + 3 around every prime p >= 35 via quadratic-character 4-AP avoidance over ZMod p.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.NT", "cs.IT", "math.CO"]
+  msc2020: ["05B15", "11A15", "94A55"]
+
+sources:
+  - title: "New Constructions for Sonar Sequences"
+    authors:
+      - "Carlos A. Trujillo"
+      - "Rodrigo Ruiz"
+      - "Jhon J. Caicedo"
+    id: "https://arxiv.org/abs/1311.1679"
+    type: "preprint"
+    location: "arXiv:1311.1679"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves square m x m sonar sequence existence across the extended window p - 4 <= m <= p + 3 for all primes p >= 35."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of SonarSequences.isSonarSequence_truncate, SonarSequences.isSonarSequence_weaken, SonarSequences.sonar_sequence_extended_window using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Multiplicative quadratic-residue 4-term arithmetic progression avoidance on {1, ..., 34} paired with shifted quadratic polynomials over F_p.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Domain truncation invariance of sonar sequences"
+      lean: "SonarSequences.isSonarSequence_truncate"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof."
+    - source: "Alphabet weakening invariance of sonar sequences"
+      lean: "SonarSequences.isSonarSequence_weaken"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof."
+    - source: "Square m x m sonar sequence existence across p - 4 <= m <= p + 3 for all primes p >= 35"
+      lean: "SonarSequences.sonar_sequence_extended_window"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional construction."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

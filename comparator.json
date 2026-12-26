@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SonarSequences.isSonarSequence_truncate",
+    "SonarSequences.isSonarSequence_weaken",
+    "SonarSequences.sonar_sequence_extended_window"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
